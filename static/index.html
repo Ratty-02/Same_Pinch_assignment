@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Pinch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e7bd45"/><stop offset=".6" stop-color="#fbe390"/><stop offset="1" stop-color="#c2921a"/></linearGradient></svg>
+<div id="scene" aria-hidden="true"></div>
+<button id="mute" type="button"></button>
+
+<main>
+  <section id="opening" class="screen">
+    <svg class="mark" viewBox="0 0 120 72" aria-hidden="true"><circle cx="43" cy="36" r="33"/><circle cx="77" cy="36" r="33"/></svg>
+    <h1>Same<br>Pinch</h1>
+    <p class="tagline">Think it. Type it. Twin it.</p>
+    <button data-go="rules">Play</button>
+  </section>
+
+  <section id="rules" class="screen" hidden>
+    <h2 tabindex="-1">How to play</h2>
+
+    <h3>1. Connect your devices</h3>
+    <p>You need two things: a phone or laptop for each player, and the same web address on all of them.</p>
+    <ol>
+      <li><b>Device 1 (the host):</b> open the game, type your name, tap “Create game”. You now see a 4-letter code.</li>
+      <li><b>Device 2 (a friend):</b> open the same web address, type your name and the code, tap “Join game”.</li>
+      <li><b>Repeat</b> for each friend. The host sees everyone listed.</li>
+      <li><b>Host:</b> tap “Start game” once 3 people are in. Short on people? Tap “Add bot”.</li>
+    </ol>
+    <p><b>Easiest way:</b> the host sends the link shown on the game screen to friends. Tapping the link fills in the code for them.</p>
+
+    <h3>2. Play each round</h3>
+    <ol>
+      <li><b>Read the prompt</b> and type one answer of 1 to 3 English words. You have 15 seconds. If time runs out, whatever you typed still counts.</li>
+      <li><b>Pick the colleague</b> you think typed the same.</li>
+      <li><b>Repeats are fine.</b> You can use the same word again, even in the same game.</li>
+    </ol>
+    <p>When everyone has answered, the clock stops and the results appear. A few seconds later the next question starts.</p>
+
+    <h3>Points</h3>
+    <table>
+      <tr><td>Exactly two of you match</td><th>3</th></tr>
+      <tr><td>Three or more match</td><th>1</th></tr>
+      <tr><td>Nobody matches</td><th>0</th></tr>
+      <tr><td>You picked a match correctly</td><th>+2</th></tr>
+    </table>
+    <p>Each stage has 8 rounds. More than 8 players are split into tables, and the top 2 of each move on. Ties go to more correct picks, then faster answers. A person beats a bot on a points tie.</p>
+    <p>If two answers mean the same thing, challenge it and let the neutral players vote. You get one challenge per stage.</p>
+
+    <h3>The end</h3>
+    <p>The winner is revealed first. Then tap “Find my office twin” to get a nickname made from your answers, and tap “Reveal my twin” to see who typed most like you.</p>
+    <button data-go="play">Got it</button>
+    <button class="link" data-go="opening">Back</button>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <header><span class="brand">Same Pinch</span></header>
+    <p id="err" role="alert"></p>
+    <div id="app">
+      <input id="name" placeholder="Your name" aria-label="Your name" maxlength="16" autocapitalize="words" autocomplete="off">
+      <button onclick="enter('create')">Create game</button>
+      <p class="or">or join a friend’s game</p>
+      <input id="code" placeholder="Game code" aria-label="Game code" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off">
+      <button class="alt" onclick="enter('join')">Join game</button>
+    </div>
+    <button class="link" id="back" data-go="rules">Read the rules again</button>
+  </section>
+</main>
+
+<script src="/static/ui.js"></script>
+<script src="/static/scene.js"></script>
+<script src="/static/sfx.js"></script>
+<script src="/static/app.js"></script>
