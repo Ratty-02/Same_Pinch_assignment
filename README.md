@@ -12,7 +12,7 @@ Players can access the game directly through their browsers using their phones o
 
 **Play the Game:** https://same-pinch.onrender.com
 
-**Source Code:** [I]
+**Source Code:** https://github.com/Ratty-02/Same_Pinch_assignment
 
 ## Project Objective
 
