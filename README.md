@@ -14,6 +14,16 @@ Players can access the game directly through their browsers using their phones o
 
 **Source Code:** https://github.com/Ratty-02/Same_Pinch_assignment
 
+## How to Play
+
+1. Open the Same Pinch live game link on your phone.
+2. One player creates a new game room.
+3. Once the room is created, a unique room code is generated.
+4. Share the room code with other players.
+5. Other players open the same game link on their own phones and enter the room code to join.
+6. Once everyone has joined, the game can begin.
+7. Play together and enjoy the competition!
+
 ## Project Objective
 
 The objective was to build a multiplayer game that:
