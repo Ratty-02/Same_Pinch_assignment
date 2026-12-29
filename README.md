@@ -1,35 +1,144 @@
 # Same Pinch
 
-Type one answer to a prompt, then pick the colleague you think typed the same.
+### A Multiplayer Game for Workplace Fun & Team Bonding
 
-## Rules
-- Exactly two match: 3 points each. Three or more: 1 point. No match: 0.
-- Correctly naming a match: +2.
-- 8 rounds per stage. Up to 8 players make one table; larger groups are split and the top 2 of each table advance.
-- Ties: more correct picks, then faster answers.
-- Words can be reused as often as you like.
-- The clock stops once everyone has answered, then the results show.
-- The finish: the winner is revealed first, then a nickname made from your answers, then your office twin.
-- A typed answer counts when time runs out, even if it was not locked in.
-- Bots fill seats. They score, advance and can win like anyone else. A person ranks above a bot on equal points.
-- Each player gets one challenge per stage.
+Same Pinch is a browser-based multiplayer game developed as part of the **Tech Intern assignment at Sowaka**.
 
-## Run
-    pip install -r requirements.txt
-    uvicorn main:app --host 0.0.0.0 --port 8000
+The idea behind the project is to create an engaging, accessible gaming experience that colleagues can enjoy together during office breaks, team activities, and workplace events.
 
-Open http://localhost:8000. Phones on the same Wi-Fi use http://<your-laptop-ip>:8000.
+Players can access the game directly through their browsers using their phones or desktops, without downloading or installing any application.
 
-## Deploy (Render, free)
-New Web Service from the GitHub repo, instance type Free.
-- Build: `pip install -r requirements.txt`
-- Start: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+## Live Demo
 
-A free service sleeps after 15 idle minutes, so the first load can take about a minute.
+**Play the Game:** https://same-pinch.onrender.com
 
-## Choices
-- The matching core is from the board game Blank Slate. Picking your match, the office twin and the tournament are additions.
-- Synonyms: clean-up, then a small alias list, then a challenge voted only by players in neither answer. No AI matching, to avoid cost, delay and related words being merged.
-- Different names merge, categories do not (Coke is not "cold drink").
-- The server holds all answers until the reveal.
-- State is in memory: a restart ends live games.
+**Source Code:** [I]
+
+## Project Objective
+
+The objective was to build a multiplayer game that:
+
+- Allows colleagues to participate using their individual phones.
+- Provides an accessible browser-based gaming experience.
+- Supports multiplayer interactions.
+- Can be enjoyed by small groups as well as larger workplace gatherings.
+- Creates an opportunity for friendly competition and team bonding.
+
+## Key Features
+
+- Browser-Based: No application installation required.
+- Mobile-Friendly: Accessible through mobile browsers.
+- Multiplayer Experience: Multiple players can participate.
+- Cross-Device Accessibility: Play using phones or desktops.
+- Interactive Gameplay: Designed to make workplace breaks more engaging.
+- Easy Accessibility: Players can access the game through a shared link.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| Uvicorn | Application server |
+| JavaScript | Frontend interactions and game functionality |
+| HTML | Page structure |
+| CSS | Styling and responsive interface |
+| Render | Application deployment |
+| GitHub | Source code management |
+
+## Project Structure
+
+```text
+Same-Pinch/
+│
+├── static/
+│   ├── app.js
+│   ├── index.html
+│   ├── scene.js
+│   ├── sfx.js
+│   ├── style.css
+│   └── ui.js
+│
+├── game.py
+├── main.py
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## Running Locally
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd Same-Pinch
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the virtual environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Start the application
+
+```bash
+uvicorn main:app --reload
+```
+
+### 7. Open in your browser
+
+```text
+http://127.0.0.1:8000
+```
+
+## Deployment
+
+The application is deployed using Render and connected to its GitHub repository.
+
+The deployment makes the game accessible through a public URL, allowing players to join without running the application locally.
+
+## Design and Technical Choices
+
+The project was built with accessibility and ease of participation in mind.
+
+Some of the key decisions were:
+
+- Choosing a browser-based experience to eliminate installation requirements.
+- Supporting mobile devices so colleagues can participate using their own phones.
+- Separating frontend assets and backend logic to keep the project organized.
+- Using Python for backend functionality and JavaScript for interactive gameplay.
+- Deploying through Render to make the application publicly accessible.
+
+## Assignment Context
+
+This project was developed in response to the **Sowaka Tech Intern Multiplayer Game Assignment**.
+
+The goal was to create a game that colleagues could enjoy together during workplace breaks or team events.
+
+The focus was on accessibility, multiplayer participation, usability, and creating an enjoyable shared experience.
+
+---
+
+**Built for the Sowaka Tech Intern Assignment.**
